@@ -17,6 +17,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Reviewed six-month snapshots from the CRTC Spam Reporting Centre and CASL enforcement reports."
+    "detail": "Reviewed six-month CRTC snapshots with a monthly check for the latest report. New figures are reviewed before entering the comparison.",
+    "cadence": "Monthly"
   }
 }

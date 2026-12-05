@@ -21,6 +21,8 @@ Each record in [the reviewed dataset](web/data/snapshots.json) links to its orig
 
 ## Maintaining the snapshot
 
+The source check runs monthly on the 11th at 10:29 UTC, or on request through `refresh.yml`. Run `python3 scripts/check_source.py` to check locally. The CRTC index identifies the latest official report. The checker records its reporting period and the check date, and the app links to it if it is newer than the comparison. The figures still receive manual review for changes to definitions, formats and exclusions.
+
 Start with the [CRTC spam and malware page](https://crtc.gc.ca/eng/internet/anti.htm). For each new six-month release, add a record in chronological order with start and end dates, its official source URL, narrative submission total and qualifier, weekly average and qualifier, and the approximate number of online forms. Copy the official message-channel and SMS percentages, ranked scam categories, and counts of enforcement actions listed in the report. Leave a breakdown empty when absent. Record discrepancies in the period note, review the result, then update the review date and coverage descriptions. Changes to the publication’s methodology should be documented before comparing the affected measures.
 
 ## Run locally

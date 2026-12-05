@@ -25,6 +25,26 @@ function breakdown(target, entries, percent = false) {
   container.append(list);
 }
 
+async function showSourceCheck(coveredThrough) {
+  try {
+    const response = await fetch(new URL('./data/source-status.json', import.meta.url));
+    if (!response.ok) return;
+    const {checked_at, period_end, source} = await response.json();
+    const status = byId('source-check');
+    status.textContent = 'CRTC checked ' + checked_at;
+    status.hidden = false;
+    if (period_end > coveredThrough) {
+      const report = new URL(source);
+      if (!['https://crtc.gc.ca', 'https://www.crtc.gc.ca'].includes(report.origin)) return;
+      const notice = byId('new-report');
+      notice.querySelector('a').href = report.href;
+      notice.hidden = false;
+    }
+  } catch {
+    // The comparison is usable independently of the latest publisher check.
+  }
+}
+
 function start(data) {
   const periods = data.periods;
   const periodInput = byId('period');
@@ -33,6 +53,7 @@ function start(data) {
   for (const [key, measure] of Object.entries(measures)) measureInput.add(new Option(measure.label, key));
   byId('coverage').textContent = periods[0].start.slice(0, 4) + ' — ' + periods.at(-1).end.slice(0, 4);
   byId('reviewed').textContent = periods.length + ' half-year reports · reviewed ' + data.reviewed;
+  showSourceCheck(periods.at(-1).end);
   byId('csv').href = URL.createObjectURL(new Blob([observationsCsv(periods)], {type: 'text/csv;charset=utf-8'}));
 
   function select(period, measure) {

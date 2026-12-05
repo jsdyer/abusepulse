@@ -1,0 +1,42 @@
+name: Check for a new CRTC report
+on:
+  push:
+    branches: [main]
+    paths: [scripts/check_source.py, .github/workflows/refresh.yml]
+  schedule:
+    - cron: '29 10 11 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-crtc-report
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check the official CRTC report
+        run: python3 scripts/check_source.py
+      - name: Validate the application
+        run: python3 -m unittest discover -s tests && python3 scripts/build.py
+      - name: Publish the source check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add web/data/source-status.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Record the latest CRTC report check'
+            git push origin HEAD:main
+            gh workflow run pages.yml --ref main
+          fi
