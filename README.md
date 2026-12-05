@@ -2,10 +2,10 @@
 
 [Open AbusePulse on CoolCode.ca](https://coolcode.ca/abusepulse/)
 
-Explore six-month Canadian Radio-television and Telecommunications Commission (CRTC) snapshots of the Spam Reporting Centre (SRC) and enforcement of Canada’s Anti-Spam Legislation (CASL). The dataset covers April 2020 through March 2026.
+Explore six-month Canadian Radio-television and Telecommunications Commission (CRTC) snapshots of the Spam Reporting Centre (SRC) and enforcement of Canada’s Anti-Spam Legislation (CASL). The dataset covers April 2018 through March 2026.
 
 <!-- coolcode:guide -->
-Choose one of 12 reporting periods to inspect online-form message channels, SMS spam types, ranked scam categories and published enforcement measures. Compare half-years by intake, weekly average, notices to produce or preservation demands. Download a long-form CSV with original category labels, units, qualifiers and official source links. The records panel links to an existing ISED release summary and identifies the missing monthly phishing counts and category definitions for a focused CRTC request.
+Choose one of 16 reporting periods to inspect online-form message channels, SMS spam types, ranked scam categories and published enforcement measures. Compare half-years by intake, weekly average, email or text share, notices to produce or preservation demands. Explore 54 months of complaint reasons in a calendar, inspect a month against the CRTC table and export its series. Download a separate long-form half-year CSV with original category labels, units, qualifiers and official source links. The records panel links to an existing ISED release summary and identifies the missing monthly phishing counts and category definitions for a focused CRTC request.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -13,11 +13,17 @@ Choose one of 12 reporting periods to inspect online-form message channels, SMS 
 Each record in [the reviewed dataset](web/data/snapshots.json) links to its originating CRTC snapshot. Period dates are the coverage of the statistics. The review date records when the collection was checked. The entire site builds from the committed snapshot offline.
 
 * Submission totals count reports before validation. A domain, person or incident can appear more than once. Online forms are included in those totals. The dashboard preserves the CRTC’s “over” and “approximately” qualifiers.
-* Message-channel and SMS percentages apply to their respective online-form subsets. Rounding can affect totals. The published ranking is ordinal, with no counts or percentages implied.
+* The first four submission thresholds come from the official graphics. The first two reports leave the message-channel denominator unclear, so their published shares appear only in the individual reports and CSV. From April 2019, message-channel and SMS percentages apply to their respective online-form subsets. Rounding can affect totals. The published ranking is ordinal, with no counts or percentages implied.
 * The April–September 2025 SMS categories list phishing and scams separately. October 2025–March 2026 combines them. The series preserves those labels and keeps each breakdown in its own period.
 * Enforcement figures count the listed regulatory measures. A letter count can include information letters where the CRTC uses a combined label. Missing categories are left unreported. The releases do not connect these actions to particular complaints or domains.
 * In two older reports the alternative text for an image disagrees with the accompanying text. The dashboard uses the written narrative and flags the discrepancy for the selected period.
 * The completed ATIP record for ISED A-2026-00004 points to a previous release. Only its catalogue summary was reviewed here. Submission-level information and personal data are outside this dataset.
+
+## Monthly reasons
+
+Nine CRTC tables cover October 2020 through March 2025. Later reports omit these monthly counts. A person may select several reasons on a form, so summing the five columns gives reason selections. The calendar groups wording variants for consent, sender identification, deceptive marketing, software and malware, and other reasons. It uses counts because the denominator for published percentages varies. Each monthly CSV row includes the report URL. Blank months remain missing.
+
+When a report includes monthly counts, enter each month under `monthlyReasons`, map columns by heading (the order changed in April 2023), and copy the printed total row separately into `publishedReasonTotals`. Tests reconcile every row and column against these totals.
 
 ## Maintaining the snapshot
 

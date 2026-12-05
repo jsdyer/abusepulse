@@ -1,6 +1,109 @@
 {
-  "reviewed": "2026-11-22",
+  "reviewed": "2026-12-05",
   "periods": [
+    {
+      "start": "2018-04-01",
+      "end": "2018-09-30",
+      "submissions": 137000,
+      "submissionQualifier": "over",
+      "weekly": 5000,
+      "weeklyQualifier": "over",
+      "onlineForms": 4000,
+      "channels": {
+        "Email": 62,
+        "Text message (SMS)": 28,
+        "Instant message (IM)": 1,
+        "Unspecified": 9
+      },
+      "sms": {},
+      "scamRanks": [],
+      "actions": {
+        "Notices of Violation": 2,
+        "Undertaking negotiated": 1,
+        "Warning Letters": 10,
+        "Notices to Produce": 18,
+        "Preservation Demands": 2
+      },
+      "note": "The submission threshold comes from the CRTC graphic. Earlier email-only scam lists use a different scope and are excluded from the online-form rankings.",
+      "source": "https://crtc.gc.ca/eng/internet/pub/20180930.htm",
+      "channelScopeUnknown": true,
+      "formQualifier": "as published"
+    },
+    {
+      "start": "2018-10-01",
+      "end": "2019-03-31",
+      "submissions": 140000,
+      "submissionQualifier": "over",
+      "weekly": 5200,
+      "weeklyQualifier": "over",
+      "onlineForms": 4400,
+      "channels": {
+        "Email": 45.6,
+        "Text message (SMS)": 44.1,
+        "Instant message (IM)": 0.8,
+        "Unspecified": 9.5
+      },
+      "sms": {},
+      "scamRanks": [],
+      "actions": {
+        "Undertaking negotiated": 1,
+        "Notices to produce": 57,
+        "Preservation demand": 1,
+        "Warrant executed": 1,
+        "Warning letters": 43
+      },
+      "note": "The submission threshold comes from the CRTC graphic. Earlier email-only scam lists use a different scope and are excluded from the online-form rankings.",
+      "source": "https://crtc.gc.ca/eng/internet/pub/20190331.htm",
+      "channelScopeUnknown": true
+    },
+    {
+      "start": "2019-04-01",
+      "end": "2019-09-30",
+      "submissions": 145100,
+      "submissionQualifier": "over",
+      "weekly": 5800,
+      "weeklyQualifier": "over",
+      "onlineForms": 6700,
+      "channels": {
+        "Email": 41.1,
+        "Text message (SMS)": 42.1,
+        "Instant message (IM)": 2.6,
+        "Unspecified": 14.2
+      },
+      "sms": {},
+      "scamRanks": [],
+      "actions": {
+        "Warning letters": 6,
+        "Notices to produce": 71,
+        "Preservation demands": 5
+      },
+      "note": "The submission threshold comes from the CRTC graphic. Earlier email-only scam lists use a different scope and are excluded from the online-form rankings.",
+      "source": "https://crtc.gc.ca/eng/internet/pub/20190930.htm"
+    },
+    {
+      "start": "2019-10-01",
+      "end": "2020-03-31",
+      "submissions": 163500,
+      "submissionQualifier": "over",
+      "weekly": 6200,
+      "weeklyQualifier": "over",
+      "onlineForms": 6709,
+      "channels": {
+        "Email": 44,
+        "Text message (SMS)": 29.5,
+        "Instant message (IM)": 3,
+        "Unspecified": 23.5
+      },
+      "sms": {},
+      "scamRanks": [],
+      "actions": {
+        "Notices of Violation": 2,
+        "Notices to Produce": 131,
+        "Preservation Demands": 3
+      },
+      "note": "The submission threshold comes from the CRTC graphic. Earlier email-only scam lists use a different scope and are excluded from the online-form rankings.",
+      "source": "https://crtc.gc.ca/eng/internet/pub/20200331.htm"
+    },
     {
       "start": "2020-04-01",
       "end": "2020-09-30",
@@ -50,7 +153,65 @@
         "Notice of Violation": 1
       },
       "note": "",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20210331.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20210331.htm",
+      "monthlyReasons": {
+        "2020-10": {
+          "consent": 482,
+          "marketing": 127,
+          "sender": 148,
+          "other": 120,
+          "software": 18,
+          "total": 895
+        },
+        "2020-11": {
+          "consent": 605,
+          "marketing": 173,
+          "sender": 201,
+          "other": 124,
+          "software": 16,
+          "total": 1119
+        },
+        "2020-12": {
+          "consent": 740,
+          "marketing": 227,
+          "sender": 226,
+          "other": 111,
+          "software": 18,
+          "total": 1322
+        },
+        "2021-01": {
+          "consent": 651,
+          "marketing": 259,
+          "sender": 278,
+          "other": 149,
+          "software": 18,
+          "total": 1355
+        },
+        "2021-02": {
+          "consent": 665,
+          "marketing": 219,
+          "sender": 258,
+          "other": 171,
+          "software": 16,
+          "total": 1329
+        },
+        "2021-03": {
+          "consent": 807,
+          "marketing": 291,
+          "sender": 349,
+          "other": 160,
+          "software": 27,
+          "total": 1634
+        }
+      },
+      "publishedReasonTotals": {
+        "consent": 3950,
+        "marketing": 1296,
+        "sender": 1460,
+        "other": 835,
+        "software": 113,
+        "total": 7654
+      }
     },
     {
       "start": "2021-04-01",
@@ -73,7 +234,65 @@
         "Preservation Demands": 16
       },
       "note": "",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20210930.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20210930.htm",
+      "monthlyReasons": {
+        "2021-04": {
+          "consent": 743,
+          "marketing": 304,
+          "sender": 327,
+          "other": 139,
+          "software": 26,
+          "total": 1539
+        },
+        "2021-05": {
+          "consent": 735,
+          "marketing": 306,
+          "sender": 310,
+          "other": 149,
+          "software": 22,
+          "total": 1522
+        },
+        "2021-06": {
+          "consent": 678,
+          "marketing": 252,
+          "sender": 257,
+          "other": 151,
+          "software": 14,
+          "total": 1352
+        },
+        "2021-07": {
+          "consent": 631,
+          "marketing": 196,
+          "sender": 213,
+          "other": 101,
+          "software": 20,
+          "total": 1161
+        },
+        "2021-08": {
+          "consent": 669,
+          "marketing": 204,
+          "sender": 257,
+          "other": 133,
+          "software": 50,
+          "total": 1313
+        },
+        "2021-09": {
+          "consent": 823,
+          "marketing": 292,
+          "sender": 321,
+          "other": 165,
+          "software": 48,
+          "total": 1649
+        }
+      },
+      "publishedReasonTotals": {
+        "consent": 4279,
+        "marketing": 1554,
+        "sender": 1685,
+        "other": 838,
+        "software": 180,
+        "total": 8536
+      }
     },
     {
       "start": "2021-10-01",
@@ -97,7 +316,65 @@
         "Preservation Demands": 21
       },
       "note": "",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20220331.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20220331.htm",
+      "monthlyReasons": {
+        "2021-10": {
+          "consent": 632,
+          "marketing": 208,
+          "sender": 244,
+          "other": 111,
+          "software": 26,
+          "total": 1221
+        },
+        "2021-11": {
+          "consent": 780,
+          "marketing": 256,
+          "sender": 303,
+          "other": 149,
+          "software": 15,
+          "total": 1503
+        },
+        "2021-12": {
+          "consent": 591,
+          "marketing": 172,
+          "sender": 216,
+          "other": 98,
+          "software": 8,
+          "total": 1085
+        },
+        "2022-01": {
+          "consent": 592,
+          "marketing": 237,
+          "sender": 282,
+          "other": 149,
+          "software": 40,
+          "total": 1300
+        },
+        "2022-02": {
+          "consent": 574,
+          "marketing": 238,
+          "sender": 267,
+          "other": 138,
+          "software": 16,
+          "total": 1233
+        },
+        "2022-03": {
+          "consent": 646,
+          "marketing": 247,
+          "sender": 292,
+          "other": 150,
+          "software": 25,
+          "total": 1360
+        }
+      },
+      "publishedReasonTotals": {
+        "consent": 3815,
+        "marketing": 1358,
+        "sender": 1604,
+        "other": 795,
+        "software": 130,
+        "total": 7702
+      }
     },
     {
       "start": "2022-04-01",
@@ -130,7 +407,65 @@
         "Decision": 1
       },
       "note": "The narrative gives over 159,101 submissions. The graphic’s alternative text repeats the preceding period’s 167,939. The table uses the narrative.",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20220930.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20220930.htm",
+      "monthlyReasons": {
+        "2022-04": {
+          "consent": 732,
+          "marketing": 330,
+          "sender": 346,
+          "other": 186,
+          "software": 29,
+          "total": 1623
+        },
+        "2022-05": {
+          "consent": 698,
+          "marketing": 299,
+          "sender": 323,
+          "other": 150,
+          "software": 40,
+          "total": 1510
+        },
+        "2022-06": {
+          "consent": 602,
+          "marketing": 224,
+          "sender": 242,
+          "other": 140,
+          "software": 17,
+          "total": 1225
+        },
+        "2022-07": {
+          "consent": 613,
+          "marketing": 232,
+          "sender": 273,
+          "other": 158,
+          "software": 13,
+          "total": 1289
+        },
+        "2022-08": {
+          "consent": 1223,
+          "marketing": 475,
+          "sender": 540,
+          "other": 316,
+          "software": 42,
+          "total": 2596
+        },
+        "2022-09": {
+          "consent": 703,
+          "marketing": 303,
+          "sender": 314,
+          "other": 182,
+          "software": 22,
+          "total": 1524
+        }
+      },
+      "publishedReasonTotals": {
+        "consent": 4571,
+        "marketing": 1863,
+        "sender": 2038,
+        "other": 1132,
+        "software": 163,
+        "total": 9767
+      }
     },
     {
       "start": "2022-10-01",
@@ -168,7 +503,65 @@
         "Warrants": 4
       },
       "note": "",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20230331.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20230331.htm",
+      "monthlyReasons": {
+        "2022-10": {
+          "consent": 738,
+          "marketing": 294,
+          "sender": 346,
+          "other": 160,
+          "software": 23,
+          "total": 1561
+        },
+        "2022-11": {
+          "consent": 788,
+          "marketing": 357,
+          "sender": 366,
+          "other": 164,
+          "software": 27,
+          "total": 1702
+        },
+        "2022-12": {
+          "consent": 643,
+          "marketing": 260,
+          "sender": 247,
+          "other": 136,
+          "software": 23,
+          "total": 1309
+        },
+        "2023-01": {
+          "consent": 734,
+          "marketing": 381,
+          "sender": 340,
+          "other": 156,
+          "software": 21,
+          "total": 1632
+        },
+        "2023-02": {
+          "consent": 650,
+          "marketing": 233,
+          "sender": 206,
+          "other": 136,
+          "software": 23,
+          "total": 1248
+        },
+        "2023-03": {
+          "consent": 620,
+          "marketing": 214,
+          "sender": 204,
+          "other": 132,
+          "software": 27,
+          "total": 1197
+        }
+      },
+      "publishedReasonTotals": {
+        "consent": 4173,
+        "marketing": 1739,
+        "sender": 1709,
+        "other": 884,
+        "software": 144,
+        "total": 8649
+      }
     },
     {
       "start": "2023-04-01",
@@ -206,7 +599,65 @@
         "Notice of Violation": 1
       },
       "note": "",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20230930.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20230930.htm",
+      "monthlyReasons": {
+        "2023-04": {
+          "other": 106,
+          "consent": 566,
+          "sender": 210,
+          "marketing": 215,
+          "software": 38,
+          "total": 1135
+        },
+        "2023-05": {
+          "other": 105,
+          "consent": 643,
+          "sender": 170,
+          "marketing": 174,
+          "software": 14,
+          "total": 1106
+        },
+        "2023-06": {
+          "other": 114,
+          "consent": 685,
+          "sender": 212,
+          "marketing": 265,
+          "software": 11,
+          "total": 1287
+        },
+        "2023-07": {
+          "other": 107,
+          "consent": 454,
+          "sender": 141,
+          "marketing": 134,
+          "software": 24,
+          "total": 860
+        },
+        "2023-08": {
+          "other": 116,
+          "consent": 583,
+          "sender": 199,
+          "marketing": 198,
+          "software": 19,
+          "total": 1115
+        },
+        "2023-09": {
+          "other": 101,
+          "consent": 655,
+          "sender": 223,
+          "marketing": 239,
+          "software": 19,
+          "total": 1237
+        }
+      },
+      "publishedReasonTotals": {
+        "other": 649,
+        "consent": 3586,
+        "sender": 1155,
+        "marketing": 1225,
+        "software": 125,
+        "total": 6740
+      }
     },
     {
       "start": "2023-10-01",
@@ -241,7 +692,65 @@
         "Preservation Demand": 1
       },
       "note": "The narrative gives over 216,800 submissions. The graphic’s alternative text gives over 216,900. The table uses the narrative.",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20240331.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20240331.htm",
+      "monthlyReasons": {
+        "2023-10": {
+          "other": 113,
+          "consent": 678,
+          "sender": 183,
+          "marketing": 197,
+          "software": 25,
+          "total": 1196
+        },
+        "2023-11": {
+          "other": 111,
+          "consent": 638,
+          "sender": 159,
+          "marketing": 166,
+          "software": 10,
+          "total": 1084
+        },
+        "2023-12": {
+          "other": 98,
+          "consent": 555,
+          "sender": 167,
+          "marketing": 160,
+          "software": 14,
+          "total": 994
+        },
+        "2024-01": {
+          "other": 139,
+          "consent": 613,
+          "sender": 243,
+          "marketing": 239,
+          "software": 16,
+          "total": 1250
+        },
+        "2024-02": {
+          "other": 132,
+          "consent": 656,
+          "sender": 226,
+          "marketing": 226,
+          "software": 13,
+          "total": 1253
+        },
+        "2024-03": {
+          "other": 118,
+          "consent": 651,
+          "sender": 225,
+          "marketing": 205,
+          "software": 20,
+          "total": 1219
+        }
+      },
+      "publishedReasonTotals": {
+        "other": 711,
+        "consent": 3791,
+        "sender": 1203,
+        "marketing": 1193,
+        "software": 98,
+        "total": 6996
+      }
     },
     {
       "start": "2024-04-01",
@@ -278,7 +787,65 @@
         "Undertaking": 1
       },
       "note": "",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20240930.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20240930.htm",
+      "monthlyReasons": {
+        "2024-04": {
+          "other": 122,
+          "consent": 723,
+          "sender": 230,
+          "marketing": 237,
+          "software": 16,
+          "total": 1328
+        },
+        "2024-05": {
+          "other": 107,
+          "consent": 511,
+          "sender": 163,
+          "marketing": 155,
+          "software": 25,
+          "total": 961
+        },
+        "2024-06": {
+          "other": 90,
+          "consent": 419,
+          "sender": 139,
+          "marketing": 127,
+          "software": 21,
+          "total": 796
+        },
+        "2024-07": {
+          "other": 109,
+          "consent": 411,
+          "sender": 150,
+          "marketing": 148,
+          "software": 23,
+          "total": 841
+        },
+        "2024-08": {
+          "other": 117,
+          "consent": 480,
+          "sender": 210,
+          "marketing": 192,
+          "software": 30,
+          "total": 1029
+        },
+        "2024-09": {
+          "other": 95,
+          "consent": 413,
+          "sender": 161,
+          "marketing": 140,
+          "software": 29,
+          "total": 838
+        }
+      },
+      "publishedReasonTotals": {
+        "other": 640,
+        "consent": 2957,
+        "sender": 1053,
+        "marketing": 999,
+        "software": 144,
+        "total": 5793
+      }
     },
     {
       "start": "2024-10-01",
@@ -315,7 +882,65 @@
         "Undertaking": 1
       },
       "note": "",
-      "source": "https://crtc.gc.ca/eng/internet/pub/20250331.htm"
+      "source": "https://crtc.gc.ca/eng/internet/pub/20250331.htm",
+      "monthlyReasons": {
+        "2024-10": {
+          "other": 132,
+          "consent": 597,
+          "sender": 237,
+          "marketing": 214,
+          "software": 22,
+          "total": 1202
+        },
+        "2024-11": {
+          "other": 127,
+          "consent": 548,
+          "sender": 184,
+          "marketing": 179,
+          "software": 23,
+          "total": 1061
+        },
+        "2024-12": {
+          "other": 128,
+          "consent": 535,
+          "sender": 205,
+          "marketing": 190,
+          "software": 28,
+          "total": 1086
+        },
+        "2025-01": {
+          "other": 144,
+          "consent": 543,
+          "sender": 209,
+          "marketing": 220,
+          "software": 19,
+          "total": 1135
+        },
+        "2025-02": {
+          "other": 104,
+          "consent": 500,
+          "sender": 196,
+          "marketing": 185,
+          "software": 21,
+          "total": 1006
+        },
+        "2025-03": {
+          "other": 334,
+          "consent": 1156,
+          "sender": 556,
+          "marketing": 581,
+          "software": 11,
+          "total": 2638
+        }
+      },
+      "publishedReasonTotals": {
+        "other": 969,
+        "consent": 3879,
+        "sender": 1587,
+        "marketing": 1569,
+        "software": 124,
+        "total": 8128
+      }
     },
     {
       "start": "2025-04-01",

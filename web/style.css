@@ -470,3 +470,29 @@ footer {
   }
 
 }
+
+.download {display:inline-block;margin:.9rem 0}
+#monthly {margin-top:1.25rem;scroll-margin-top:1rem}
+#monthly p {max-width:78ch}
+#monthly #peak {margin:.8rem 0;font-weight:600}
+.calendar-layout {display:grid;grid-template-columns:minmax(0,2.7fr) minmax(15rem,1fr);gap:.25rem 1rem}
+#calendar {display:contents}
+.year {grid-column:1;display:grid;grid-template-columns:3rem repeat(12,minmax(0,1fr));align-items:center;gap:.25rem;margin-bottom:.35rem}
+.year button,.empty-month {font:.78rem/1.4 system-ui;text-align:center;padding:.3rem 0;min-height:3rem;border:1px solid var(--border);border-radius:.22rem}
+.year button {cursor:pointer}
+.year button:hover {border-color:var(--ink)}
+.year button[aria-pressed=true] {box-shadow:inset 0 0 0 2px white;border:2px solid var(--ink);text-decoration:underline}
+.year b {display:block;font-variant-numeric:tabular-nums}
+.empty-month {color:var(--muted);background:var(--paper);line-height:2rem}
+.month-detail {grid-column:2;grid-row:1/span var(--years);align-self:start;background:var(--paper);padding:1rem}
+.month-detail h3 {margin-top:0}
+.month-detail a {display:inline-block;margin-top:.9rem}
+@media(max-width:68rem) {
+  .calendar-layout {grid-template-columns:minmax(0,1fr)}
+  .month-detail {grid-column:1;grid-row:auto}
+}
+@media(max-width:46rem) {
+  .year {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .year strong {grid-column:1/-1}
+  .year button {font-size:.73rem}
+}

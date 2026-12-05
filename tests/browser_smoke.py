@@ -58,6 +58,19 @@ def main():
                 assert page.locator("#comparison").bounding_box()["y"] < 844
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.locator("#to-monthly").click()
+                page.locator("#reason").select_option("consent")
+                assert "1,223" in page.locator("#peak").inner_text()
+                page.locator('#calendar button[value="2022-08"]').click()
+                page.reload()
+                assert "2,596" in page.locator("#month-title").inner_text()
+                assert page.locator("#reason").input_value() == "consent"
+                assert page.locator("#month-source").get_attribute("href").endswith("20220930.htm")
+                page.set_viewport_size({"width": 320, "height": 740})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                with page.expect_download() as monthly:
+                    page.locator("#monthly-csv").click()
+                assert "2022-08,2596,1223" in Path(monthly.value.path()).read_text()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, summary, chart, shared selection, CSV, source and mobile layout")

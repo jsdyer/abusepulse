@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to explorer</a>
 <header><div class="wrap nav"><a href="https://coolcode.ca/">← CoolCode.ca</a><nav aria-label="Research"><a href="https://coolcode.ca/fraudpulse/">FraudPulse</a><a href="https://coolcode.ca/atip/">ATIP explorer</a></nav></div></header>
 <main class="wrap" id="main">
-  <div class="hero"><div><p class="kicker">CANADA · CRTC</p><h1>{{TITLE}}</h1><p class="intro">Choose a six-month period to compare Canadian spam reports and enforcement figures with the previous CRTC report.</p></div><div class="snapshot"><span>Source coverage</span><strong id="coverage">Loading…</strong><small id="reviewed"></small><small id="source-check" hidden></small></div></div>
+  <div class="hero"><div><p class="kicker">CANADA · CRTC</p><h1>{{TITLE}}</h1><p class="intro">Track Canadian spam reports, message channels and enforcement since April 2018. <a id="to-monthly" href="#monthly">Explore monthly complaint reasons ↓</a></p></div><div class="snapshot"><span>Source coverage</span><strong id="coverage">Loading…</strong><small id="reviewed"></small><small id="source-check" hidden></small></div></div>
   <p id="new-report" hidden>A newer CRTC report is available. <a>Read the report at the CRTC ↗</a>. Its figures are awaiting review for this comparison.</p>
   <p id="loading" role="status">Loading public records…</p>
   <noscript>Enable JavaScript to compare periods or <a href="./data/snapshots.json">download the source data</a>.</noscript>
@@ -24,14 +24,14 @@
     <p id="comparison" class="comparison" role="status"></p>
 
     <div class="grid">
-      <section class="panel trend"><div class="panel-top"><h2>Compare periods</h2></div><p id="metric-note"></p><div id="chart"></div><p class="muted"><span aria-hidden="true">&gt;</span> = more than · ≈ = approximately. Select any period to inspect its report.</p><a id="csv" class="download" download="abusepulse-observations.csv">Download all observations ↓</a></section>
+      <section class="panel trend"><div class="panel-top"><h2>Compare periods</h2></div><p id="metric-note"></p><div id="chart"></div><p class="muted"><span aria-hidden="true">&gt;</span> = more than · ≈ = approximately. Select any period to inspect its report.</p><a id="csv" class="download" download="abusepulse-observations.csv">Download half-year data ↓</a></section>
       <section class="panel detail" aria-labelledby="detail-title"><p class="kicker">PERIOD DETAIL</p><h2 id="detail-title"></h2><a id="source" href="#">Read the CRTC snapshot ↗</a>
         <section class="cards" aria-label="Selected period figures">
       <div><span>Submissions received</span><strong id="total"></strong><small>All intake channels</small></div>
       <div><span>Detailed online forms</span><strong id="forms"></strong><small>Included in submissions</small></div>
       <div><span>Weekly average</span><strong id="weekly"></strong><small>As published by the CRTC</small></div>
     </section>
-        <h3>Reported message channels</h3><p>Share of spam reported through the online form, by how the message reached the person.</p><div id="channels"></div>
+        <h3>Reported message channels</h3><p id="channel-note">Share of spam reported through the online form, by how the message reached the person.</p><div id="channels"></div>
         <h3>Types of SMS spam</h3><p>Percentages apply to SMS spam reported through the form. Labels follow each release.</p><div id="sms"></div>
         <p class="muted">Published percentages may differ from 100% due to rounding.</p>
       </section>
@@ -41,6 +41,23 @@
       <section class="panel"><h2>Leading scam categories</h2><p>Complaint categories in the order published for the online form.</p><div id="ranks"></div></section>
     </div>
     <aside id="source-note" hidden></aside>
+    <section id="monthly" class="panel" aria-labelledby="monthly-title">
+      <p class="kicker">SPAM REPORTING CENTRE · MONTHLY TABLES</p>
+      <h2 id="monthly-title">Why did people report spam?</h2>
+      <p>One form can give several reasons. Each cell counts the selected reason that month. Darker cells mean higher counts on the current scale. Choose a month to see all five categories.</p>
+      <p id="monthly-coverage"></p>
+      <label for="reason">Count by</label> <select id="reason"></select>
+      <p id="peak"></p>
+      <div class="calendar-layout">
+        <div id="calendar"></div>
+        <div class="month-detail" aria-live="polite" aria-atomic="true">
+          <h3 id="month-title"></h3><div id="reason-counts"></div>
+          <a id="month-source">Read this CRTC table ↗</a>
+        </div>
+      </div>
+      <a class="download" id="monthly-csv" download="abusepulse-monthly-reasons.csv">Download monthly counts ↓</a>
+      <p class="muted">This calendar works independently of the half-year selection. It groups equivalent wording such as “consent for messages” and “lack of consent”. Blank months have no table here.</p>
+    </section>
   </div>
   <section class="research"><div><p class="kicker">RECORDS TO LOOK FOR</p><h2>Can we isolate phishing from other SMS scams?</h2></div><div><p>The April–September 2025 snapshot lists phishing and scams separately at 18% each. The following snapshot groups them together at 29%. Those percentages describe SMS spam reported via the online form.</p><p>A focused records search would seek existing monthly counts of online-form SMS complaints coded as phishing, the total SMS complaints used as their denominator, and the code definitions in force from April 2025 through March 2026. The public snapshots also leave open how many reported domains were referred or suspended.</p><p>The completed-request index lists ISED release A-2026-00004 for the 2024–25 CASL performance measurement report. Its June 2026 summary records 43 pages disclosed in full. Requesting that release can establish which measures it covers.</p><div class="links"><a href="https://coolcode.ca/atip/#q=A-2026-00004&amp;institution=ic&amp;year=2026&amp;record=ic%2C2026%2C6%2CA-2026-00004">View existing release summary ↗</a><a href="https://coolcode.ca/atip/#q=phishing">Find completed phishing requests ↗</a><a href="https://crtc.gc.ca/eng/internet/pub/20250930.htm">2025 report ↗</a><a href="https://crtc.gc.ca/eng/internet/pub/20260331.htm">2026 report ↗</a></div></div></section>
   <details class="method"><summary>Coverage and definitions</summary><p>These six-month CRTC snapshots describe reports received before validation. One person or domain can appear in multiple submissions. The published counts cannot establish the number of victims, unique domains, confirmed incidents or takedowns. Missing categories have no published value here. A weekly average does not reveal week-by-week counts.</p><p>Data are bundled with the site and reviewed against each linked publication. The CSV preserves units, qualifiers, original category labels and source URLs. The <a href="./data/snapshots.json">JSON snapshot</a> also includes notes about discrepancies within the source. All selections are processed in your browser. CoolCode’s shared visit counter records a page visit on coolcode.ca.</p></details>

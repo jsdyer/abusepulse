@@ -1,4 +1,4 @@
-import { displayValue, measures, observationsCsv, periodLabel, readSelection, valueFor } from './model.mjs';
+import { reasons, monthlyRows, monthlyCsv, displayValue, measures, observationsCsv, periodLabel, readSelection, valueFor } from './model.mjs';
 
 const byId = id => document.getElementById(id);
 function element(tag, text, className) {
@@ -45,6 +45,84 @@ async function showSourceCheck(coveredThrough) {
   }
 }
 
+function monthLabel(month) {
+  return new Date(month + '-01T00:00:00Z').toLocaleDateString('en-CA', {month:'long', year:'numeric', timeZone:'UTC'});
+}
+
+function startCalendar(periods) {
+  const months = monthlyRows(periods);
+  const indexed = new Map(months.map(row => [row.month, row]));
+  const params = new URLSearchParams(location.search);
+  let selected = indexed.get(params.get('month')) ?? months.at(-1);
+  const input = byId('reason');
+  for (const [key, label] of Object.entries(reasons)) input.add(new Option(label, key));
+  if (Object.hasOwn(reasons, params.get('reason'))) input.value = params.get('reason');
+  const first = months[0].month, last = months.at(-1).month;
+  byId('monthly-coverage').textContent = months.length + ' months from ' + monthLabel(first) + ' through ' +
+    monthLabel(last) + '. Only reports with monthly counts appear here. Later half-year totals stay in the comparison above.';
+  byId('monthly-csv').href = URL.createObjectURL(new Blob([monthlyCsv(months)], {type:'text/csv;charset=utf-8'}));
+
+  function inspect(save) {
+    for (const button of byId('calendar').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.value === selected.month));
+    }
+    const detail = byId('month-title').parentElement;
+    byId('calendar').querySelector('[aria-pressed="true"]').parentElement.after(detail);
+    byId('month-title').textContent = monthLabel(selected.month) + ' · ' + selected.counts.total.toLocaleString('en-CA') + ' reasons';
+    breakdown('reason-counts', Object.keys(reasons).slice(1).map(key =>
+      [reasons[key], selected.counts[key].toLocaleString('en-CA')]));
+    byId('month-source').href = selected.source;
+    if (save) {
+      const url = new URL(location.href);
+      url.searchParams.set('month', selected.month);
+      url.searchParams.set('reason', input.value);
+      url.searchParams.set('period', byId('period').value);
+      url.searchParams.set('measure', byId('measure').value);
+      url.hash = 'monthly';
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function draw(save) {
+    const key = input.value;
+    const peak = months.reduce((a,b) => b.counts[key] > a.counts[key] ? b : a);
+    const max = peak.counts[key];
+    byId('peak').textContent = 'Highest monthly count for ' + reasons[key].toLowerCase() + ' · ' +
+      max.toLocaleString('en-CA') + ' in ' + monthLabel(peak.month) + '.';
+    const calendar = byId('calendar');
+    calendar.replaceChildren(byId('month-title').parentElement);
+    calendar.parentElement.style.setProperty('--years', Number(last.slice(0,4)) - Number(first.slice(0,4)) + 1);
+    for (let year = Number(first.slice(0,4)); year <= Number(last.slice(0,4)); year++) {
+      const group = element('div', undefined, 'year');
+      group.append(element('strong', year));
+      for (let i = 1; i <= 12; i++) {
+        const month = year + '-' + String(i).padStart(2,'0');
+        const row = indexed.get(month);
+        if (!row) {
+          group.append(element('span', '–', 'empty-month'));
+          continue;
+        }
+        const button = element('button');
+        button.type = 'button';
+        button.value = month;
+        const value = row.counts[key].toLocaleString('en-CA');
+        button.append(element('span', monthLabel(month).slice(0,3)), element('b', value));
+        button.setAttribute('aria-label', monthLabel(month) + ', ' + reasons[key] + ', ' + value);
+        const fraction = row.counts[key] / Math.max(1,max);
+        const lightness = fraction >= .67 ? 52 - 32 * fraction : 96 - 67 * fraction;
+        button.style.backgroundColor = 'hsl(160 52% ' + lightness + '%)';
+        button.style.color = fraction >= .67 ? 'white' : '#061c14';
+        button.addEventListener('click', () => { selected = row; inspect(true); });
+        group.append(button);
+      }
+      calendar.append(group);
+    }
+    inspect(save);
+  }
+  input.addEventListener('change', () => draw(true));
+  draw(false);
+}
+
 function start(data) {
   const periods = data.periods;
   const periodInput = byId('period');
@@ -80,7 +158,7 @@ function start(data) {
     const chart = byId('chart');
     const focused = chart.contains(document.activeElement);
     chart.replaceChildren();
-    const largest = Math.max(1, ...periods.map(row => valueFor(row, measure) ?? 0));
+    const largest = measures[measure].percent ? 100 : Math.max(1, ...periods.map(row => valueFor(row, measure) ?? 0));
     for (const row of periods) {
       const button = element('button', undefined, 'chart-row');
       button.type = 'button';
@@ -96,6 +174,9 @@ function start(data) {
       chart.append(button);
       if (focused && row.end === period.end) button.focus({preventScroll: true});
     }
+    byId('channel-note').textContent = period.channelScopeUnknown
+      ? 'The CRTC lists these shares without clearly specifying the denominator. The online-form trend excludes this period.'
+      : 'Share of spam reported through the online form, by how the message reached the person.';
     breakdown('channels', Object.entries(period.channels), true);
     breakdown('sms', Object.entries(period.sms), true);
     breakdown('actions', Object.entries(period.actions));
@@ -113,15 +194,24 @@ function start(data) {
   }
 
   function fromLocation() {
-    const {period, measure} = readSelection(location.hash, periods);
+    const state = location.hash === '#monthly' ? location.search.slice(1) : location.hash;
+    const {period, measure} = readSelection(state, periods);
     render(period, measure);
   }
   periodInput.addEventListener('change', () => select(periods.find(row => row.end === periodInput.value), measureInput.value));
   measureInput.addEventListener('change', () => select(periods.find(row => row.end === periodInput.value), measureInput.value));
+  byId('to-monthly').addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('period', periodInput.value);
+    url.searchParams.set('measure', measureInput.value);
+    history.replaceState(null, '', url);
+  });
   window.addEventListener('hashchange', fromLocation);
   fromLocation();
+  startCalendar(periods);
   byId('loading').hidden = true;
   byId('explorer').hidden = false;
+  if (location.hash === '#monthly') byId('monthly').scrollIntoView();
 }
 
 try {
