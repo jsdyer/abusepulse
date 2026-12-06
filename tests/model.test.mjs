@@ -84,3 +84,11 @@ test('each monthly table reconciles to its published row and column totals', () 
   assert.equal(months.find(m => m.month === '2023-04').counts.marketing, 215);
   assert.match(monthlyCsv(months), /2025-03,2638,1156,556,581,11,334,https:.*20250331.htm/);
 });
+
+test('period percentages stay separate from monthly counts and missing reports', () => {
+  const report = periods.find(p => p.end === '2026-03-31');
+  assert.deepEqual(Object.values(report.reasonShares), [93,48,46,23,15]);
+  assert.equal(periods.find(p => p.end === '2025-09-30').reasonShares, undefined);
+  assert.match(observationsCsv([report]), /"No consent","93","percent","multiple selections allowed"/);
+  assert.deepEqual(monthlyRows([report]), []);
+});

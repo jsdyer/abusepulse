@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-05",
+  "reviewed": "2026-12-06",
   "periods": [
     {
       "start": "2018-04-01",
@@ -987,6 +987,13 @@
       "weekly": 7304,
       "weeklyQualifier": "as published",
       "onlineForms": 4545,
+      "reasonShares": {
+        "No consent": 93,
+        "Sender identification": 48,
+        "Deceptive marketing": 46,
+        "Other": 23,
+        "Software and malware": 15
+      },
       "channels": {
         "Email": 60,
         "Text message (SMS)": 34,

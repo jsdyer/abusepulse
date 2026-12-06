@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to explorer</a>
 <header><div class="wrap nav"><a href="https://coolcode.ca/">← CoolCode.ca</a><nav aria-label="Research"><a href="https://coolcode.ca/fraudpulse/">FraudPulse</a><a href="https://coolcode.ca/atip/">ATIP explorer</a></nav></div></header>
 <main class="wrap" id="main">
-  <div class="hero"><div><p class="kicker">CANADA · CRTC</p><h1>{{TITLE}}</h1><p class="intro">Track Canadian spam reports, message channels and enforcement since April 2018. <a id="to-monthly" href="#monthly">Explore monthly complaint reasons ↓</a></p></div><div class="snapshot"><span>Source coverage</span><strong id="coverage">Loading…</strong><small id="reviewed"></small><small id="source-check" hidden></small></div></div>
+  <div class="hero"><div><p class="kicker">CANADA · CRTC</p><h1>{{TITLE}}</h1><p class="intro">Track Canadian spam reports, message channels and enforcement since April 2018. <a id="to-monthly" href="#monthly">Why people reported spam ↓</a></p></div><div class="snapshot"><span>Six-month reports</span><strong id="coverage">Loading…</strong><small id="calendar-end"></small><small id="reviewed"></small><small id="source-check" hidden></small></div></div>
   <p id="new-report" hidden>A newer CRTC report is available. <a>Read the report at the CRTC ↗</a>. Its figures are awaiting review for this comparison.</p>
   <p id="loading" role="status">Loading public records…</p>
   <noscript>Enable JavaScript to compare periods or <a href="./data/snapshots.json">download the source data</a>.</noscript>
@@ -42,8 +42,15 @@
     </div>
     <aside id="source-note" hidden></aside>
     <section id="monthly" class="panel" aria-labelledby="monthly-title">
-      <p class="kicker">SPAM REPORTING CENTRE · MONTHLY TABLES</p>
+      <p class="kicker">SPAM REPORTING CENTRE</p>
       <h2 id="monthly-title">Why did people report spam?</h2>
+      <div class="reason-summary">
+        <div><p class="kicker">LATEST PUBLISHED PERCENTAGES</p><h3 id="share-period"></h3>
+          <div id="reason-shares"></div><p id="share-note"></p><a id="share-source">Read the CRTC breakdown ↗</a></div>
+        <div><h3>Why does the calendar end earlier?</h3><p id="reason-scope"></p><ol id="reason-dates"></ol>
+          <a href="#calendar-title">Jump to monthly counts ↓</a></div>
+      </div>
+      <h3 id="calendar-title" tabindex="-1">Monthly counts</h3>
       <p>One form can give several reasons. Each cell counts the selected reason that month. Darker cells mean higher counts on the current scale. Choose a month to see all five categories.</p>
       <p id="monthly-coverage"></p>
       <label for="reason">Count by</label> <select id="reason"></select>

@@ -1,7 +1,7 @@
 {
   "id": "abusepulse",
   "title": "AbusePulse",
-  "description": "Explore Canadian spam reporting and enforcement trends across CRTC reporting periods.",
+  "description": "Track Canadian spam submissions and enforcement. See why people complained and which CRTC reports include monthly counts.",
   "category": "security",
   "tags": [
     "spam",

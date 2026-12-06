@@ -49,6 +49,26 @@ function monthLabel(month) {
   return new Date(month + '-01T00:00:00Z').toLocaleDateString('en-CA', {month:'long', year:'numeric', timeZone:'UTC'});
 }
 
+function explainDates(periods, last) {
+  const report = periods.findLast(p => p.reasonShares);
+  byId('calendar-end').textContent = 'Monthly reasons through ' + monthLabel(last);
+  byId('share-period').textContent = periodLabel(report);
+  breakdown('reason-shares', Object.entries(report.reasonShares), true);
+  byId('share-source').href = report.source;
+  byId('share-note').textContent = 'People could choose several reasons, so these percentages can add up to more than 100%.';
+  byId('reason-scope').textContent = 'The CRTC kept reporting spam totals. Its last monthly table here ends in ' +
+    monthLabel(last) + '. A missing month means we have no count. In ' + periodLabel(report) +
+    ' the centre received ' + displayValue(report,'submissions') + ' submissions, including about ' +
+    report.onlineForms.toLocaleString('en-CA') + ' detailed online forms. Applying these percentages to all submissions would give misleading counts.';
+  for (const p of periods.filter(p => p.end.slice(0,7) >= last)) {
+    const li = element('li'), a = element('a',periodLabel(p));
+    a.href = p.source;
+    li.append(a, ' · ' + (p.monthlyReasons ? 'Monthly counts available' :
+      p.reasonShares ? 'Percentages for the whole period only' : 'No reason breakdown in this report'));
+    byId('reason-dates').append(li);
+  }
+}
+
 function startCalendar(periods) {
   const months = monthlyRows(periods);
   const indexed = new Map(months.map(row => [row.month, row]));
@@ -58,8 +78,9 @@ function startCalendar(periods) {
   for (const [key, label] of Object.entries(reasons)) input.add(new Option(label, key));
   if (Object.hasOwn(reasons, params.get('reason'))) input.value = params.get('reason');
   const first = months[0].month, last = months.at(-1).month;
+  explainDates(periods,last);
   byId('monthly-coverage').textContent = months.length + ' months from ' + monthLabel(first) + ' through ' +
-    monthLabel(last) + '. Only reports with monthly counts appear here. Later half-year totals stay in the comparison above.';
+    monthLabel(last) + '. A dash marks an unavailable month.';
   byId('monthly-csv').href = URL.createObjectURL(new Blob([monthlyCsv(months)], {type:'text/csv;charset=utf-8'}));
 
   function inspect(save) {
@@ -129,7 +150,7 @@ function start(data) {
   const measureInput = byId('measure');
   for (const period of periods.slice().reverse()) periodInput.add(new Option(periodLabel(period), period.end));
   for (const [key, measure] of Object.entries(measures)) measureInput.add(new Option(measure.label, key));
-  byId('coverage').textContent = periods[0].start.slice(0, 4) + ' — ' + periods.at(-1).end.slice(0, 4);
+  byId('coverage').textContent = 'Through ' + monthLabel(periods.at(-1).end.slice(0,7));
   byId('reviewed').textContent = periods.length + ' half-year reports · reviewed ' + data.reviewed;
   showSourceCheck(periods.at(-1).end);
   byId('csv').href = URL.createObjectURL(new Blob([observationsCsv(periods)], {type: 'text/csv;charset=utf-8'}));
@@ -194,13 +215,13 @@ function start(data) {
   }
 
   function fromLocation() {
-    const state = location.hash === '#monthly' ? location.search.slice(1) : location.hash;
+    const state = ['#monthly','#calendar-title'].includes(location.hash) ? location.search.slice(1) : location.hash;
     const {period, measure} = readSelection(state, periods);
     render(period, measure);
   }
   periodInput.addEventListener('change', () => select(periods.find(row => row.end === periodInput.value), measureInput.value));
   measureInput.addEventListener('change', () => select(periods.find(row => row.end === periodInput.value), measureInput.value));
-  byId('to-monthly').addEventListener('click', () => {
+  for (const link of document.querySelectorAll('#to-monthly, a[href="#calendar-title"]')) link.addEventListener('click', () => {
     const url = new URL(location.href);
     url.searchParams.set('period', periodInput.value);
     url.searchParams.set('measure', measureInput.value);
@@ -211,7 +232,7 @@ function start(data) {
   startCalendar(periods);
   byId('loading').hidden = true;
   byId('explorer').hidden = false;
-  if (location.hash === '#monthly') byId('monthly').scrollIntoView();
+  if (['#monthly','#calendar-title'].includes(location.hash)) byId(location.hash.slice(1)).scrollIntoView();
 }
 
 try {

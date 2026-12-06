@@ -47,6 +47,11 @@ def main():
                     page.locator("#csv").click()
                 assert download.value.suggested_filename.endswith(".csv")
                 assert "Scams (including phishing)" in Path(download.value.path()).read_text()
+                assert 'Monthly reasons through' in page.inner_text('#calendar-end')
+                assert '189,908' in page.inner_text('#reason-scope')
+                assert '93%' in page.inner_text('#reason-shares')
+                assert page.locator('#reason-dates a[href$="20250930.htm"]').count() == 1
+                assert page.locator('#share-source').get_attribute('href').endswith('20260331.htm')
                 page.locator("#period").select_option("2020-09-30")
                 assert "No breakdown" in page.locator("#sms").inner_text()
                 page.locator("#period").select_option("2026-03-31")

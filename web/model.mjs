@@ -54,6 +54,8 @@ export function observationsCsv(periods) {
     for (const [label, value] of Object.entries(row.channels)) add(row.channelScopeUnknown ? 'Spam source (denominator unspecified)' : 'Spam source reported via online form',label,value,'percent');
     for (const [label, value] of Object.entries(row.sms)) add('SMS spam type reported via online form',label,value,'percent');
     for (const [label, value] of Object.entries(row.actions)) add('CASL enforcement',label,value,'measures');
+    for (const [label, value] of Object.entries(row.reasonShares ?? {}))
+      add('Complaint reasons over six months',label,value,'percent','multiple selections allowed');
     row.scamRanks.forEach((label, i) => add('Scam categories reported via online form',label,i + 1,'rank'));
   }
   return rows.map(row => row.map(cell => '"' + String(cell).replaceAll('"', '""') + '"').join(',')).join('\r\n') + '\r\n';

@@ -496,3 +496,10 @@ footer {
   .year strong {grid-column:1/-1}
   .year button {font-size:.73rem}
 }
+
+.reason-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.6rem;background:var(--pale);padding:clamp(.8rem,2vw,1.5rem);margin:1rem 0 2rem;border-radius:.7rem}
+.reason-summary h3 {margin:.3rem 0 .7rem}
+.reason-summary .breakdown>div {background-size:100% 6px;background-image:linear-gradient(90deg,var(--green) var(--share),#ccdbd2 var(--share));padding-bottom:.7rem;border:0}
+.reason-summary li {margin-bottom:.55rem}
+.reason-summary ol {padding-left:1.2rem}
+#calendar-title {scroll-margin-top:1rem;font-size:1.45rem}
