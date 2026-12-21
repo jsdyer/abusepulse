@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <meta name="theme-color" content="#143d35">
+  <meta name="theme-color" content="#271b49">
   <title>Canadian Spam and Enforcement Statistics · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
@@ -15,16 +15,28 @@
 <a class="skip" href="#main">Skip to explorer</a>
 <header><div class="wrap nav"><a href="https://coolcode.ca/">← CoolCode.ca</a><nav aria-label="Research"><a href="https://coolcode.ca/fraudpulse/">FraudPulse</a><a href="https://coolcode.ca/atip/">ATIP explorer</a></nav></div></header>
 <main class="wrap" id="main">
-  <div class="hero"><div><p class="kicker">CANADA · CRTC</p><h1>{{TITLE}}</h1><p class="intro">Track Canadian spam reports, message channels and enforcement since April 2018. <a id="to-monthly" href="#monthly">Why people reported spam ↓</a></p></div><div class="snapshot"><span>Six-month reports</span><strong id="coverage">Loading…</strong><small id="calendar-end"></small><small id="reviewed"></small><small id="source-check" hidden></small></div></div>
+  <div class="hero">
+    <div>
+      <p class="kicker">CANADA · CRTC SPAM REPORTS</p>
+      <h1>{{TITLE}}</h1>
+      <p class="intro">Compare spam reports, message channels and enforcement since April 2018. A person can file multiple reports. <a id="to-monthly" href="#monthly">Why people reported spam ↓</a></p>
+    </div>
+  </div>
   <p id="new-report" hidden>A newer CRTC report is available. <a>Read the report at the CRTC ↗</a>. Its figures are awaiting review for this comparison.</p>
   <p id="loading" role="status">Loading public records…</p>
   <noscript>Enable JavaScript to compare periods or <a href="./data/snapshots.json">download the source data</a>.</noscript>
   <div id="explorer" hidden>
-    <div class="toolbar"><div><label for="period">Reporting period</label><select id="period"></select></div><div><label for="measure">Measure</label><select id="measure"></select></div></div>
-    <p id="comparison" class="comparison" role="status"></p>
-
+    <section class="compare" aria-label="Compare two reports">
+      <div class="toolbar">
+        <div><label for="period">Reporting period</label><select id="period"></select></div>
+        <div><label for="baseline">Compare with</label><select id="baseline"><option value="">Previous report</option></select></div>
+        <div class="measure"><label for="measure">Measure</label><select id="measure"></select></div>
+      </div>
+      <div id="comparison" role="status"></div>
+    </section>
+    <div class="snapshot"><strong id="coverage">Loading…</strong><small id="calendar-end"></small><small id="reviewed"></small><small id="source-check" hidden></small></div>
     <div class="grid">
-      <section class="panel trend"><div class="panel-top"><h2>Compare periods</h2></div><p id="metric-note"></p><div id="chart"></div><p class="muted"><span aria-hidden="true">&gt;</span> = more than · ≈ = approximately. Select any period to inspect its report.</p><a id="csv" class="download" download="abusepulse-observations.csv">Download half-year data ↓</a></section>
+      <section class="panel trend"><div class="panel-top"><h2 id="trend-title">Compare periods</h2></div><p id="metric-note"></p><div id="chart"></div><p class="muted"><span aria-hidden="true">&gt;</span> = more than · ≈ = approximately. Select any period to inspect its report.</p><a id="csv" class="download" download="abusepulse-observations.csv">Download half-year data ↓</a></section>
       <section class="panel detail" aria-labelledby="detail-title"><p class="kicker">PERIOD DETAIL</p><h2 id="detail-title"></h2><a id="source" href="#">Read the CRTC snapshot ↗</a>
         <section class="cards" aria-label="Selected period figures">
       <div><span>Submissions received</span><strong id="total"></strong><small>All intake channels</small></div>
@@ -54,7 +66,7 @@
       <p>One form can give several reasons. Each cell counts the selected reason that month. Darker cells mean higher counts on the current scale. Choose a month to see all five categories.</p>
       <p id="monthly-coverage"></p>
       <label for="reason">Count by</label> <select id="reason"></select>
-      <p id="peak"></p>
+      <div class="peak-row"><p id="peak"></p><button id="show-peak" type="button">Go to peak month ↓</button></div>
       <div class="calendar-layout">
         <div id="calendar"></div>
         <div class="month-detail" aria-live="polite" aria-atomic="true">

@@ -1,4 +1,4 @@
-import { reasons, monthlyRows, monthlyCsv, displayValue, measures, observationsCsv, periodLabel, readSelection, valueFor } from './model.mjs';
+import { difference, reasons, monthlyRows, monthlyCsv, displayValue, measures, observationsCsv, periodLabel, readSelection, valueFor } from './model.mjs';
 
 const byId = id => document.getElementById(id);
 function element(tag, text, className) {
@@ -69,6 +69,13 @@ function explainDates(periods, last) {
   }
 }
 
+function saveReport(url) {
+  for (const key of ['period', 'measure']) url.searchParams.set(key, byId(key).value);
+  const custom = byId('baseline').value;
+  if (custom) url.searchParams.set('compare', custom);
+  else url.searchParams.delete('compare');
+}
+
 function startCalendar(periods) {
   const months = monthlyRows(periods);
   const indexed = new Map(months.map(row => [row.month, row]));
@@ -97,8 +104,7 @@ function startCalendar(periods) {
       const url = new URL(location.href);
       url.searchParams.set('month', selected.month);
       url.searchParams.set('reason', input.value);
-      url.searchParams.set('period', byId('period').value);
-      url.searchParams.set('measure', byId('measure').value);
+      saveReport(url);
       url.hash = 'monthly';
       history.replaceState(null, '', url);
     }
@@ -111,6 +117,13 @@ function startCalendar(periods) {
     byId('peak').textContent = 'Highest monthly count for ' + reasons[key].toLowerCase() + ' · ' +
       max.toLocaleString('en-CA') + ' in ' + monthLabel(peak.month) + '.';
     const calendar = byId('calendar');
+    byId('show-peak').onclick = () => {
+      selected = peak;
+      inspect(true);
+      const button = calendar.querySelector('[aria-pressed=true]');
+      button.focus({preventScroll:true});
+      button.scrollIntoView({block:'center'});
+    };
     calendar.replaceChildren(byId('month-title').parentElement);
     calendar.parentElement.style.setProperty('--years', Number(last.slice(0,4)) - Number(first.slice(0,4)) + 1);
     for (let year = Number(first.slice(0,4)); year <= Number(last.slice(0,4)); year++) {
@@ -130,9 +143,9 @@ function startCalendar(periods) {
         button.append(element('span', monthLabel(month).slice(0,3)), element('b', value));
         button.setAttribute('aria-label', monthLabel(month) + ', ' + reasons[key] + ', ' + value);
         const fraction = row.counts[key] / Math.max(1,max);
-        const lightness = fraction >= .67 ? 52 - 32 * fraction : 96 - 67 * fraction;
-        button.style.backgroundColor = 'hsl(160 52% ' + lightness + '%)';
-        button.style.color = fraction >= .67 ? 'white' : '#061c14';
+        const lightness = fraction >= .6 ? 67 - 44 * fraction : 98 - 48 * fraction;
+        button.style.backgroundColor = 'hsl(254 52% ' + lightness + '%)';
+        button.style.color = fraction >= .6 ? 'white' : '#1d1437';
         button.addEventListener('click', () => { selected = row; inspect(true); });
         group.append(button);
       }
@@ -148,7 +161,11 @@ function start(data) {
   const periods = data.periods;
   const periodInput = byId('period');
   const measureInput = byId('measure');
-  for (const period of periods.slice().reverse()) periodInput.add(new Option(periodLabel(period), period.end));
+  const baselineInput = byId('baseline');
+  for (const period of periods.slice().reverse()) {
+    periodInput.add(new Option(periodLabel(period), period.end));
+    baselineInput.add(new Option(periodLabel(period), period.end));
+  }
   for (const [key, measure] of Object.entries(measures)) measureInput.add(new Option(measure.label, key));
   byId('coverage').textContent = 'Through ' + monthLabel(periods.at(-1).end.slice(0,7));
   byId('reviewed').textContent = periods.length + ' half-year reports · reviewed ' + data.reviewed;
@@ -156,20 +173,43 @@ function start(data) {
   byId('csv').href = URL.createObjectURL(new Blob([observationsCsv(periods)], {type: 'text/csv;charset=utf-8'}));
 
   function select(period, measure) {
-    history.replaceState(null, '', '#' + new URLSearchParams({period: period.end, measure}));
-    render(period, measure);
+    const compare = periods.find(p => p.end === baselineInput.value && p !== period);
+    const params = new URLSearchParams({period: period.end, measure});
+    if (compare) params.set('compare', compare.end);
+    history.replaceState(null, '', '#' + params);
+    render(period, measure, compare);
   }
 
-  function render(period, measure) {
+  function reportFigure(row, measure, label, className) {
+    const box = element('div', undefined, className);
+    box.append(element('span', label));
+    if (row) {
+      const report = element('a', periodLabel(row) + ' ↗');
+      report.href = row.source;
+      report.setAttribute('aria-label', 'CRTC report for ' + periodLabel(row));
+      box.append(element('strong', displayValue(row, measure)), report);
+    } else {
+      box.append(element('strong', '—'), element('small', 'Choose a later report.'));
+    }
+    return box;
+  }
+
+  function render(period, measure, compare) {
     periodInput.value = period.end;
     measureInput.value = measure;
-    const previous = periods[periods.indexOf(period) - 1];
-    const asWords = row => displayValue(row, measure).replace(/^>/, 'more than ').replace(/^≈/, 'about ');
+    baselineInput.value = compare?.end ?? '';
+    for (const option of baselineInput.options) option.disabled = option.value === period.end;
+    const baseline = compare ?? periods[periods.indexOf(period) - 1];
     const measureName = measures[measure].label;
-    const finding = measureName + ' · ' + periodLabel(period) + ' · ' + asWords(period) + '. ';
-    byId('comparison').textContent = finding + (previous
-      ? 'Previous report (' + periodLabel(previous) + ') · ' + asWords(previous) + '.'
-      : 'This is the first report in the series.');
+    byId('trend-title').textContent = measureName + ' by period';
+    const change = element('div', undefined, 'delta');
+    change.append(element('span', 'Reporting period minus comparison'),
+      element('strong', difference(period, baseline, measure)));
+    byId('comparison').replaceChildren(
+      reportFigure(period, measure, measureName, 'primary'),
+      reportFigure(baseline, measure, compare ? 'Comparison report' : 'Previous report', 'secondary'),
+      change
+    );
     byId('total').textContent = displayValue(period, 'submissions');
     byId('weekly').textContent = displayValue(period, 'weekly');
     byId('forms').textContent = displayValue(period, 'onlineForms');
@@ -184,6 +224,10 @@ function start(data) {
       const button = element('button', undefined, 'chart-row');
       button.type = 'button';
       button.setAttribute('aria-pressed', String(row.end === period.end));
+      if (row === baseline) {
+        button.classList.add('reference');
+        button.setAttribute('aria-description', 'Comparison report');
+      }
       button.append(element('span', periodLabel(row), 'label'));
       const track = element('span', undefined, 'track');
       track.setAttribute('aria-hidden', 'true');
@@ -216,15 +260,15 @@ function start(data) {
 
   function fromLocation() {
     const state = ['#monthly','#calendar-title'].includes(location.hash) ? location.search.slice(1) : location.hash;
-    const {period, measure} = readSelection(state, periods);
-    render(period, measure);
+    const {period, measure, compare} = readSelection(state, periods);
+    render(period, measure, compare);
   }
-  periodInput.addEventListener('change', () => select(periods.find(row => row.end === periodInput.value), measureInput.value));
-  measureInput.addEventListener('change', () => select(periods.find(row => row.end === periodInput.value), measureInput.value));
+  for (const input of [periodInput, measureInput, baselineInput]) {
+    input.addEventListener('change', () => select(periods.find(row => row.end === periodInput.value), measureInput.value));
+  }
   for (const link of document.querySelectorAll('#to-monthly, a[href="#calendar-title"]')) link.addEventListener('click', () => {
     const url = new URL(location.href);
-    url.searchParams.set('period', periodInput.value);
-    url.searchParams.set('measure', measureInput.value);
+    saveReport(url);
     history.replaceState(null, '', url);
   });
   window.addEventListener('hashchange', fromLocation);

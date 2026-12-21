@@ -33,6 +33,11 @@ def main():
                 page.locator("#period").select_option("2026-03-31")
                 assert page.locator("#total").inner_text() == "189,908"
                 assert "Scams (including phishing)" in page.locator("#sms").inner_text()
+                page.locator("#baseline").select_option("2025-03-31")
+                assert "lower bound" in page.inner_text("#comparison")
+                page.locator("#measure").select_option("email")
+                assert "2 percentage points higher" in page.inner_text("#comparison")
+                assert page.locator(".secondary a").get_attribute("href").endswith("20250331.htm")
                 page.locator("#measure").select_option("demands")
                 page.locator("#chart button").filter(has_text="Oct 2023 – Mar 2024").click()
                 assert page.locator("#period").input_value() == "2024-03-31"
@@ -42,6 +47,7 @@ def main():
                 assert page.locator("#source").get_attribute("href").endswith("20240331.htm")
                 page.reload()
                 assert page.locator("#period").input_value() == "2024-03-31"
+                assert page.locator("#baseline").input_value() == "2025-03-31"
                 assert page.locator("#measure").input_value() == "demands"
                 with page.expect_download() as download:
                     page.locator("#csv").click()
@@ -66,6 +72,9 @@ def main():
                 page.locator("#to-monthly").click()
                 page.locator("#reason").select_option("consent")
                 assert "1,223" in page.locator("#peak").inner_text()
+                page.locator('#show-peak').click()
+                assert page.locator('#calendar button[value="2022-08"]').get_attribute('aria-pressed') == "true"
+                page.locator('#calendar button[value="2022-07"]').click()
                 page.locator('#calendar button[value="2022-08"]').click()
                 page.reload()
                 assert "2,596" in page.locator("#month-title").inner_text()

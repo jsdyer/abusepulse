@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {monthlyRows, monthlyCsv, reasons, displayValue, observationsCsv, periodLabel, readSelection, valueFor} from '../web/model.mjs';
+import {difference, monthlyRows, monthlyCsv, reasons, displayValue, observationsCsv, periodLabel, readSelection, valueFor} from '../web/model.mjs';
 const snapshot = JSON.parse(readFileSync(new URL('../web/data/snapshots.json', import.meta.url)));
 const {periods} = snapshot;
 
@@ -91,4 +91,23 @@ test('period percentages stay separate from monthly counts and missing reports',
   assert.equal(periods.find(p => p.end === '2025-09-30').reasonShares, undefined);
   assert.match(observationsCsv([report]), /"No consent","93","percent","multiple selections allowed"/);
   assert.deepEqual(monthlyRows([report]), []);
+});
+
+test('a second report is optional, distinct and present in the snapshot', () => {
+  const state = '#period=2026-03-31&measure=email&compare=';
+  assert.equal(readSelection(state + '2025-03-31', periods).compare.end, '2025-03-31');
+  assert.equal(readSelection(state + '2026-03-31', periods).compare, undefined);
+  assert.equal(readSelection(state + '2024-08-09', periods).compare, undefined);
+});
+
+test('differences preserve the precision and meaning of CRTC figures', () => {
+  const get = end => periods.find(p => p.end === end);
+  const a = get('2026-03-31'), b = get('2025-09-30');
+  assert.equal(difference(a, b, 'submissions'), '37,305 higher');
+  assert.equal(difference(a, b, 'email'), '8 percentage points lower');
+  assert.equal(difference(get('2019-09-30'), a, 'email'), '18.9 percentage points lower');
+  assert.match(difference(a, periods[0], 'email'), /No comparable/);
+  assert.match(difference(a, periods[0], 'submissions'), /lower bound/);
+  assert.match(difference(a, b, 'onlineForms'), /estimate/);
+  assert.match(difference(a, undefined, 'weekly'), /first report/);
 });

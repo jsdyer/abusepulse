@@ -29,6 +29,19 @@ export function displayValue(row, key) {
   return prefix + value.toLocaleString('en-CA');
 }
 
+export function difference(period, baseline, key) {
+  if (!baseline) return 'This is the first report in the series.';
+  const values = [period, baseline].map(row => valueFor(row, key));
+  if (values.includes(null)) return 'No comparable figure for one or both periods.';
+  if ([period, baseline].some(row => /^[>≈]/.test(displayValue(row, key)))) {
+    return 'An estimate or lower bound prevents an exact comparison.';
+  }
+  const delta = values[0] - values[1];
+  if (delta === 0) return 'Same published value';
+  const points = measures[key].percent ? ' percentage point' + (Math.abs(delta) === 1 ? '' : 's') : '';
+  return Math.abs(delta).toLocaleString('en-CA') + points + (delta > 0 ? ' higher' : ' lower');
+}
+
 export function periodLabel(row) {
   const startYear = row.start.slice(0, 4);
   const endYear = row.end.slice(0, 4);
@@ -37,8 +50,11 @@ export function periodLabel(row) {
 
 export function readSelection(hash, periods) {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
+  const period = periods.find(row => row.end === params.get('period')) ?? periods.at(-1);
+  const compare = periods.find(row => row.end === params.get('compare') && row !== period);
   return {
-    period: periods.find(row => row.end === params.get('period')) ?? periods.at(-1),
+    period,
+    ...(compare && {compare}),
     measure: Object.hasOwn(measures, params.get('measure')) ? params.get('measure') : 'submissions',
   };
 }

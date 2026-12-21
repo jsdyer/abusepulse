@@ -8,6 +8,12 @@ Explore six-month Canadian Radio-television and Telecommunications Commission (C
 Choose one of 16 reporting periods to inspect online-form message channels, SMS spam types, ranked scam categories and published enforcement measures. Compare half-years by intake, weekly average, email or text share, notices to produce or preservation demands. See why the latest complaint percentages cover six months while monthly counts end in March 2025. Explore 54 months of complaint reasons in a calendar, inspect a month against the CRTC table and export its series. Download a separate long-form half-year CSV with original category labels, units, qualifiers and official source links. The records panel links to an existing ISED release summary and identifies the missing monthly phishing counts and category definitions for a focused CRTC request.
 <!-- /coolcode:guide -->
 
+## Compare two reports
+
+The comparison starts with the preceding report. Choose another half-year under **Compare with** to keep that reference while you explore the bars. Selecting the reference itself restores the previous-report setting. Each figure links to its own CRTC snapshot. The difference subtracts the comparison value from the selected one. For example, [email share in two October–March periods](https://coolcode.ca/abusepulse/#period=2026-03-31&measure=email&compare=2025-03-31) was 60% versus 58%, a gap of two percentage points. Estimates, lower bounds and unavailable figures have no exact difference.
+
+Choose a reason in the monthly calendar and use **Go to peak month** to inspect the first month with the highest count for that reason. The calendar keeps the half-year comparison in the link.
+
 ## Sources and interpretation
 
 Each record in [the reviewed dataset](web/data/snapshots.json) links to its originating CRTC snapshot. Period dates are the coverage of the statistics. The review date records when the collection was checked. The entire site builds from the committed snapshot offline.
@@ -44,4 +50,4 @@ python3 -m http.server 8000 --directory dist
 
 Open http://localhost:8000/. To run the browser checks, install the test-only Playwright requirements, install Chromium via Playwright and run `python3 tests/browser_smoke.py`. Set `CHROMIUM_EXECUTABLE_PATH` to use an existing Chromium installation.
 
-The production page processes selections locally and stores their shareable state in the URL fragment. The shared CoolCode metrics script can count a page visit. The app sends no filter choices to an API.
+The production page processes selections locally and stores their shareable state in the URL fragment or, for calendar links, the query string. The shared CoolCode metrics script can count a page visit. The app sends no filter choices to an API.
