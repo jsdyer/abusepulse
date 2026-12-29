@@ -3,7 +3,8 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError
 from check_source import latest_report, check, FRENCH
 
 
@@ -31,3 +32,29 @@ class SourceCheckTest(unittest.TestCase):
         with patch('check_source.read_index', side_effect=[ValueError('missing'), ('2026-03-31', 'old')]):
             with self.assertRaisesRegex(RuntimeError, 'predates'):
                 check('2026-09-30')
+
+
+    def test_vps_can_distinguish_access_denials_from_unexpected_markup(self):
+        for error in [HTTPError(FRENCH, 403, 'Forbidden', {}, None), ValueError('Unexpected heading')]:
+            with self.subTest(error=type(error).__name__), patch(
+                'check_source.read_index', side_effect=[OSError('unavailable'), error]
+            ):
+                with self.assertRaises(RuntimeError) as caught:
+                    check('2026-03-31')
+                self.assertIs(caught.exception.__cause__, error)
+
+    def test_truncated_index_cannot_confirm_an_older_report(self):
+        from check_source import read_index
+        body = b'<a href="pub/20260331.htm">Mars</a>'
+        response = MagicMock()
+        response.geturl.return_value = FRENCH
+        response.read.return_value = body
+        with patch('check_source.urlopen') as fetch:
+            fetch.return_value.__enter__.return_value = response
+            for status, length in [(206, len(body)), (200, len(body)+1)]:
+                response.status = status
+                response.headers = {'Content-Length': str(length)}
+                with self.assertRaises(ValueError):
+                    read_index(FRENCH)
+            response.headers = {'Content-Length': str(len(body))}
+            self.assertEqual(read_index(FRENCH)[0], '2026-03-31')

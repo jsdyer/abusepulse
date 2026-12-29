@@ -49,10 +49,15 @@ def read_index(index):
     request = Request(index, headers={'User-Agent': 'CoolCode.ca CRTC publication check (+https://coolcode.ca/abusepulse/)'})
     with urlopen(request, timeout=35) as response:
         final = urlsplit(response.geturl())
+        if response.status != 200:
+            raise ValueError('Expected a complete CRTC publication index')
         if (final.scheme != 'https' or final.netloc not in {'crtc.gc.ca', 'www.crtc.gc.ca'}
                 or final.path != urlsplit(index).path):
             raise ValueError('Unexpected CRTC index redirect')
         data = response.read(1_000_001)
+        size = response.headers.get('Content-Length')
+        if size is not None and int(size) != len(data):
+            raise ValueError('Incomplete CRTC publication index')
     if len(data) > 1_000_000:
         raise ValueError('CRTC source index exceeds the expected size')
     return latest_report(data.decode('utf-8'), index)
@@ -60,6 +65,7 @@ def read_index(index):
 
 def check(minimum):
     failures = []
+    last_error = None
     for index in (INDEX, FRENCH):
         try:
             end, url = read_index(index)
@@ -68,9 +74,12 @@ def check(minimum):
             print('Verified CRTC index ' + index)
             return end, url
         except (OSError, ValueError) as error:
+            last_error = error
             failures.append(f'{index}: {error}')
             print(failures[-1])
-    raise RuntimeError('Neither official CRTC index passed. ' + ' | '.join(failures))
+    # The VPS reports only an allowlisted category from the cause chain.
+    # Preserve the final failure without parsing or relaying response text.
+    raise RuntimeError('Neither official CRTC index passed. ' + ' | '.join(failures)) from last_error
 
 
 def main():
